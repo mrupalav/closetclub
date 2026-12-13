@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closet Club - Personal Digital Wardrobe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --ivory: #F5F5F0;
+            --taupe: #A69B8D;
+            --light-taupe: #D4CBC0;
+            --accent-taupe: #8B8378;
+            --cream: #FAF8F3;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            color: var(--black);
+            background-color: var(--ivory);
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Navigation Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 40px 40px;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 30px;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 10px 0;
+            opacity: 0.6;
+            font-weight: 300;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            opacity: 1;
+            border-bottom: 1px solid var(--white);
+            padding-bottom: 8px;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 280px;
+            flex: 1;
+            overflow-y: auto;
+            background-color: var(--ivory);
+        }
+
+        .content-section {
+            display: none;
+            padding: 80px 60px;
+            min-height: 100vh;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+
+        h2 {
+            font-family: 'Georgia', serif;
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 0px;
+            margin-bottom: 15px;
+            margin-top: 40px;
+            color: var(--black);
+        }
+
+        h3 {
+            font-family: 'Georgia', serif;
+            font-size: 20px;
+            font-weight: 300;
+            letter-spacing: 0px;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--accent-taupe);
+            margin-bottom: 15px;
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 12px 28px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-taupe);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--black);
+            border: 1px solid var(--black);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--cream);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .btn-icon {
+            background: none;
+            color: var(--accent-taupe);
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .btn-icon:hover {
+            color: var(--black);
+        }
+
+        /* Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 2px;
+            border: 1px solid var(--light-taupe);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Georgia', serif;
+            font-size: 48px;
+            font-weight: 300;
+            margin: 15px 0;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent-taupe);
+        }
+
+        .welcome-section {
+            background-color: var(--white);
+            padding: 60px;
+            margin-bottom: 40px;
+            border: 1px solid var(--light-taupe);
+            border-radius: 2px;
+        }
+
+        .welcome-section p {
+            font-size: 16px;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        /* Items Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .item-card {
+            background-color: var(--white);
+            border: 1px solid var(--light-taupe);
+            border-radius: 2px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .item-card:hover {
+            border-color: var(--black);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: var(--cream);
+        }
+
+        .item-info {
+            padding: 20px;
+        }
+
+        .item-name {
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .item-details {
+            font-size: 12px;
+            color: var(--accent-taupe);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .item-actions button {
+            flex: 1;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 60px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 2px;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--light-taupe);
+            padding-bottom: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--accent-taupe);
+        }
+
+        .modal-close:hover {
+            color: var(--black);
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--black);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-taupe);
+            font-size: 14px;
+            font-family: inherit;
+            background-color: var(--cream);
+            color: var(--black);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--black);
+            background-color: var(--white);
+        }
+
+        /* Image Preview */
+        .preview-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 300px;
+            border: 1px solid var(--light-taupe);
+            padding: 10px;
+            background-color: var(--cream);
+        }
+
+        /* Outfit Canvas */
+        .outfit-canvas {
+            background-color: var(--white);
+            border: 1px solid var(--light-taupe);
+            padding: 40px;
+            margin: 30px 0;
+            min-height: 500px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            align-items: center;
+            align-content: center;
+        }
+
+        .outfit-slot {
+            aspect-ratio: 1;
+            border: 1px dashed var(--light-taupe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .outfit-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .outfit-slot-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-taupe);
+            text-align: center;
+        }
+
+        .outfit-slot-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 16px;
+            display: none;
+        }
+
+        .outfit-slot:hover .outfit-slot-remove {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Clothing Selection */
+        .clothing-selector {
+            margin: 30px 0;
+        }
+
+        .selector-category {
+            margin-bottom: 25px;
+        }
+
+        .category-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            color: var(--black);
+        }
+
+        .clothing-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .clothing-option {
+            border: 2px solid var(--light-taupe);
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: var(--cream);
+        }
+
+        .clothing-option:hover {
+            border-color: var(--black);
+        }
+
+        .clothing-option.selected {
+            border-color: var(--black);
+            background-color: var(--white);
+        }
+
+        .clothing-option img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        /* Filters */
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--light-taupe);
+            background-color: var(--white);
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        /* Calendar */
+        .calendar-container {
+            background-color: var(--white);
+            padding: 40px;
+            border: 1px solid var(--light-taupe);
+            border-radius: 2px;
+            margin: 30px 0;
+        }
+
+        .calendar {
+            width: 100%;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--light-taupe);
+            padding-bottom: 20px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .calendar-nav button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px 10px;
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-taupe);
+            padding: 10px;
+        }
+
+        .dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .date {
+            aspect-ratio: 1;
+            border: 1px solid var(--light-taupe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            background-color: var(--cream);
+            transition: all 0.3s ease;
+        }
+
+        .date:hover {
+            border-color: var(--black);
+            background-color: var(--white);
+        }
+
+        .date.other-month {
+            opacity: 0.3;
+        }
+
+        .date.has-outfit {
+            background-color: var(--taupe);
+            color: var(--white);
+            border-color: var(--taupe);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            background-color: var(--white);
+            border: 1px solid var(--light-taupe);
+            border-radius: 2px;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            margin-bottom: 25px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+                padding: 40px 30px;
+            }
+
+            .main {
+                margin-left: 240px;
+            }
+
+            .content-section {
+                padding: 60px 40px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+
+            .outfit-canvas {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding: 20px;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .content-section {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .outfit-canvas {
+                grid-template-columns: repeat(3, 1fr);
+                min-height: 400px;
+            }
+
+            .modal-content {
+                padding: 40px 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-item {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .content-section {
+                padding: 20px 15px;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .outfit-canvas {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 20px;
+            }
+
+            .modal-content {
+                padding: 30px 15px;
+            }
+        }
+
+        /* Utility */
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-taupe);
+            font-size: 14px;
+            background-color: var(--white);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            background-color: var(--cream);
+            border-left: 3px solid var(--taupe);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">Closet Club</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-section="dashboard">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="closet">My Closet</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="outfit-studio">Outfit Studio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="outfit-calendar">Outfit Calendar</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="inspiration">Style Inspiration</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="statistics">Statistics</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <!-- Dashboard -->
+            <div class="content-section active" id="dashboard">
+                <h1>Welcome to Closet Club</h1>
+                <div class="welcome-section">
+                    <p>Your personal digital wardrobe is waiting. Curate your style, plan your outfits, and discover your signature looks.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Clothing Items</div>
+                        <div class="stat-number" id="totalItems">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Saved Outfits</div>
+                        <div class="stat-number" id="totalOutfits">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Inspiration Pieces</div>
+                        <div class="stat-number" id="totalInspiration">0</div>
+                    </div>
+                </div>
+
+                <h2>Recently Added</h2>
+                <div id="recentClothing"></div>
+
+                <h2>Recently Created Outfits</h2>
+                <div id="recentOutfits"></div>
+
+                <div class="mt-20">
+                    <button class="btn" onclick="showModal('addClothingModal')">+ Add Clothing</button>
+                </div>
+            </div>
+
+            <!-- My Closet -->
+            <div class="content-section" id="closet">
+                <h1>My Closet</h1>
+                <div class="search-box">
+                    <input type="text" id="searchClothing" placeholder="Search your wardrobe...">
+                </div>
+
+                <div class="filter-group" id="categoryFilters"></div>
+
+                <div id="closetContainer"></div>
+
+                <div class="mt-20">
+                    <button class="btn" onclick="showModal('addClothingModal')">+ Add Clothing Item</button>
+                </div>
+            </div>
+
+            <!-- Outfit Studio -->
+            <div class="content-section" id="outfit-studio">
+                <h1>Outfit Studio</h1>
+
+                <div>
+                    <h2>Build Your Outfit</h2>
+                    <div class="outfit-canvas" id="outfitCanvas"></div>
+
+                    <h2>Select Items</h2>
+                    <div class="clothing-selector" id="clothingSelector"></div>
+
+                    <div style="margin-top: 30px;">
+                        <button class="btn" onclick="generateRandomOutfit()">Generate Random Outfit</button>
+                        <button class="btn btn-secondary" onclick="showModal('saveOutfitModal')" style="margin-left: 15px;">Save Outfit</button>
+                        <button class="btn btn-secondary" onclick="downloadOutfit()" style="margin-left: 15px;">Download Outfit</button>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 60px;">My Outfits</h2>
+                <div id="outfitsGallery"></div>
+            </div>
+
+            <!-- Outfit Calendar -->
+            <div class="content-section" id="outfit-calendar">
+                <h1>Outfit Calendar</h1>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h2 id="calendarMonth" style="margin: 0;"></h2>
+                        <div class="calendar-nav">
+                            <button onclick="previousMonth()">← Previous</button>
+                            <button onclick="nextMonth()">Next →</button>
+                        </div>
+                    </div>
+                    <div class="weekdays">
+                        <div class="weekday">Sun</div>
+                        <div class="weekday">Mon</div>
+                        <div class="weekday">Tue</div>
+                        <div class="weekday">Wed</div>
+                        <div class="weekday">Thu</div>
+                        <div class="weekday">Fri</div>
+                        <div class="weekday">Sat</div>
+                    </div>
+                    <div class="dates" id="calendarDates"></div>
+                </div>
+            </div>
+
+            <!-- Style Inspiration -->
+            <div class="content-section" id="inspiration">
+                <h1>Style Inspiration</h1>
+                <div>
+                    <button class="btn" onclick="showModal('addInspirationModal')">+ Add Inspiration</button>
+                </div>
+                <div id="inspirationGallery"></div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="content-section" id="statistics">
+                <h1>Your Style Statistics</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Items</div>
+                        <div class="stat-number" id="statsTotal">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Most Common Category</div>
+                        <div class="stat-number" id="statsMostCategory">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Outfits Created</div>
+                        <div class="stat-number" id="statsTotalOutfits">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Wardrobe Diversity</div>
+                        <div class="stat-number" id="statsDiversity">-</div>
+                    </div>
+                </div>
+
+                <h2>Items by Category</h2>
+                <div id="categoryStats"></div>
+
+                <h2>Items by Season</h2>
+                <div id="seasonStats"></div>
+
+                <h2>Items by Style</h2>
+                <div id="styleStats"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Clothing Modal -->
+    <div class="modal" id="addClothingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="margin: 0;">Add Clothing Item</h2>
+                <button class="modal-close" onclick="closeModal('addClothingModal')">×</button>
+            </div>
+
+            <form id="addClothingForm">
+                <div class="form-group">
+                    <label>Upload Photo *</label>
+                    <input type="file" id="clothingImage" accept="image/*" required>
+                    <div id="imagePreview" class="preview-container"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Item Name *</label>
+                    <input type="text" id="clothingName" placeholder="e.g., White Linen Shirt" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="clothingCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="tops">Tops</option>
+                        <option value="bottoms">Bottoms</option>
+                        <option value="dresses">Dresses</option>
+                        <option value="outerwear">Outerwear</option>
+                        <option value="shoes">Shoes</option>
+                        <option value="bags">Bags</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Colour</label>
+                    <input type="text" id="clothingColour" placeholder="e.g., White, Black, Navy Blue">
+                </div>
+
+                <div class="form-group">
+                    <label>Season</label>
+                    <select id="clothingSeason">
+                        <option value="">All Year</option>
+                        <option value="spring">Spring</option>
+                        <option value="summer">Summer</option>
+                        <option value="autumn">Autumn</option>
+                        <option value="winter">Winter</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Style</label>
+                    <select id="clothingStyle">
+                        <option value="">Any</option>
+                        <option value="casual">Casual</option>
+                        <option value="formal">Formal</option>
+                        <option value="business">Business</option>
+                        <option value="sporty">Sporty</option>
+                        <option value="bohemian">Bohemian</option>
+                        <option value="minimalist">Minimalist</option>
+                        <option value="romantic">Romantic</option>
+                        <option value="edgy">Edgy</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Add to Closet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Clothing Modal -->
+    <div class="modal" id="editClothingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="margin: 0;">Edit Clothing Item</h2>
+                <button class="modal-close" onclick="closeModal('editClothingModal')">×</button>
+            </div>
+
+            <form id="editClothingForm">
+                <input type="hidden" id="editClothingId">
+
+                <div class="form-group">
+                    <label>Item Name *</label>
+                    <input type="text" id="editClothingName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="editClothingCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="tops">Tops</option>
+                        <option value="bottoms">Bottoms</option>
+                        <option value="dresses">Dresses</option>
+                        <option value="outerwear">Outerwear</option>
+                        <option value="shoes">Shoes</option>
+                        <option value="bags">Bags</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Colour</label>
+                    <input type="text" id="editClothingColour">
+                </div>
+
+                <div class="form-group">
+                    <label>Season</label>
+                    <select id="editClothingSeason">
+                        <option value="">All Year</option>
+                        <option value="spring">Spring</option>
+                        <option value="summer">Summer</option>
+                        <option value="autumn">Autumn</option>
+                        <option value="winter">Winter</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Style</label>
+                    <select id="editClothingStyle">
+                        <option value="">Any</option>
+                        <option value="casual">Casual</option>
+                        <option value="formal">Formal</option>
+                        <option value="business">Business</option>
+                        <option value="sporty">Sporty</option>
+                        <option value="bohemian">Bohemian</option>
+                        <option value="minimalist">Minimalist</option>
+                        <option value="romantic">Romantic</option>
+                        <option value="edgy">Edgy</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Update Item</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Save Outfit Modal -->
+    <div class="modal" id="saveOutfitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="margin: 0;">Save Your Outfit</h2>
+                <button class="modal-close" onclick="closeModal('saveOutfitModal')">×</button>
+            </div>
+
+            <form id="saveOutfitForm">
+                <div class="form-group">
+                    <label>Outfit Name *</label>
+                    <input type="text" id="outfitName" placeholder="e.g., Casual Friday" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Occasion</label>
+                    <select id="outfitOccasion">
+                        <option value="">Any Occasion</option>
+                        <option value="casual">Casual</option>
+                        <option value="work">Work</option>
+                        <option value="date">Date Night</option>
+                        <option value="party">Party</option>
+                        <option value="travel">Travel</option>
+                        <option value="weekend">Weekend</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Season</label>
+                    <select id="outfitSeason">
+                        <option value="">Any Season</option>
+                        <option value="spring">Spring</option>
+                        <option value="summer">Summer</option>
+                        <option value="autumn">Autumn</option>
+                        <option value="winter">Winter</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="outfitNotes" placeholder="Add any notes about this outfit..."></textarea>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Save Outfit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Inspiration Modal -->
+    <div class="modal" id="addInspirationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="margin: 0;">Add Style Inspiration</h2>
+                <button class="modal-close" onclick="closeModal('addInspirationModal')">×</button>
+            </div>
+
+            <form id="addInspirationForm">
+                <div class="form-group">
+                    <label>Upload Image *</label>
+                    <input type="file" id="inspirationImage" accept="image/*" required>
+                    <div id="inspirationPreview" class="preview-container"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="inspirationTitle" placeholder="Name your inspiration">
+                </div>
+
+                <div class="form-group">
+                    <label>Moodboard</label>
+                    <select id="inspirationMoodboard">
+                        <option value="general">General Inspiration</option>
+                        <option value="seasonal">Seasonal</option>
+                        <option value="color-palette">Colour Palette</option>
+                        <option value="occasion">Occasion</option>
+                        <option value="style">Style</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Save Inspiration</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize IndexedDB
+        let db;
+        const dbRequest = indexedDB.open('ClosetClubDB', 1);
+
+        dbRequest.onerror = () => console.error('Database failed to open');
+        
+        dbRequest.onsuccess = () => {
+            db = dbRequest.result;
+            loadAllData();
+        };
+
+        dbRequest.onupgradeneeded = (e) => {
+            db = e.target.result;
+            
+            if (!db.objectStoreNames.contains('clothing')) {
+                db.createObjectStore('clothing', { keyPath: 'id', autoIncrement: true });
+            }
+            if (!db.objectStoreNames.contains('outfits')) {
+                db.createObjectStore('outfits', { keyPath: 'id', autoIncrement: true });
+            }
+            if (!db.objectStoreNames.contains('inspiration')) {
+                db.createObjectStore('inspiration', { keyPath: 'id', autoIncrement: true });
+            }
+            if (!db.objectStoreNames.contains('calendar')) {
+                db.createObjectStore('calendar', { keyPath: 'id', autoIncrement: true });
+            }
+        };
+
+        // State Management
+        const state = {
+            currentOutfit: {
+                tops: null,
+                bottoms: null,
+                shoes: null,
+                bags: null,
+                accessories: null,
+                dresses: null,
+                outerwear: null
+            },
+            currentMonth: new Date(),
+            searchQuery: '',
+            selectedCategories: [],
+            clothingItems: [],
+            outfits: [],
+            inspiration: [],
+            calendarOutfits: {}
+        };
+
+        // Navigation
+        document.querySelectorAll('[data-section]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = e.target.dataset.section;
+                showSection(section);
+            });
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+
+            switch(sectionId) {
+                case 'closet':
+                    renderCloset();
+                    break;
+                case 'outfit-studio':
+                    renderOutfitStudio();
+                    break;
+                case 'outfit-calendar':
+                    renderCalendar();
+                    break;
+                case 'inspiration':
+                    renderInspiration();
+                    break;
+                case 'statistics':
+                    renderStatistics();
+                    break;
+                case 'dashboard':
+                    renderDashboard();
+                    break;
+            }
+        }
+
+        // Modal Functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Image Preview
+        document.getElementById('clothingImage').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    document.getElementById('imagePreview').innerHTML = `<img src="${event.target.result}" class="preview-image" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('inspirationImage').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    document.getElementById('inspirationPreview').innerHTML = `<img src="${event.target.result}" class="preview-image" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Add Clothing
+        document.getElementById('addClothingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const file = document.getElementById('clothingImage').files[0];
+            const reader = new FileReader();
+            
+            reader.onload = (event) => {
+                const clothing = {
+                    name: document.getElementById('clothingName').value,
+                    category: document.getElementById('clothingCategory').value,
+                    colour: document.getElementById('clothingColour').value,
+                    season: document.getElementById('clothingSeason').value,
+                    style: document.getElementById('clothingStyle').value,
+                    image: event.target.result,
+                    dateAdded: new Date().toISOString()
+                };
+
+                const transaction = db.transaction('clothing', 'readwrite');
+                const store = transaction.objectStore('clothing');
+                store.add(clothing);
+
+                transaction.oncomplete = () => {
+                    document.getElementById('addClothingForm').reset();
+                    document.getElementById('imagePreview').innerHTML = '';
+                    closeModal('addClothingModal');
+                    loadAllData();
+                    showSection('dashboard');
+                };
+            };
+            
+            reader.readAsDataURL(file);
+        });
+
+        // Edit Clothing
+        document.getElementById('editClothingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const id = parseInt(document.getElementById('editClothingId').value);
+            
+            const transaction = db.transaction('clothing', 'readwrite');
+            const store = transaction.objectStore('clothing');
+            const getRequest = store.get(id);
+            
+            getRequest.onsuccess = () => {
+                const clothing = getRequest.result;
+                clothing.name = document.getElementById('editClothingName').value;
+                clothing.category = document.getElementById('editClothingCategory').value;
+                clothing.colour = document.getElementById('editClothingColour').value;
+                clothing.season = document.getElementById('editClothingSeason').value;
+                clothing.style = document.getElementById('editClothingStyle').value;
+                
+                store.put(clothing);
+            };
+
+            transaction.oncomplete = () => {
+                closeModal('editClothingModal');
+                loadAllData();
+                renderCloset();
+            };
+        });
+
+        // Delete Clothing
+        function deleteClothing(id) {
+            if (confirm('Delete this item?')) {
+                const transaction = db.transaction('clothing', 'readwrite');
+                const store = transaction.objectStore('clothing');
+                store.delete(id);
+                
+                transaction.oncomplete = () => {
+                    loadAllData();
+                    renderCloset();
+                };
+            }
+        }
+
+        // Edit Clothing Handler
+        function editClothing(id) {
+            const transaction = db.transaction('clothing', 'readonly');
+            const store = transaction.objectStore('clothing');
+            const request = store.get(id);
+            
+            request.onsuccess = () => {
+                const clothing = request.result;
+                document.getElementById('editClothingId').value = id;
+                document.getElementById('editClothingName').value = clothing.name;
+                document.getElementById('editClothingCategory').value = clothing.category;
+                document.getElementById('editClothingColour').value = clothing.colour;
+                document.getElementById('editClothingSeason').value = clothing.season;
+                document.getElementById('editClothingStyle').value = clothing.style;
+                showModal('editClothingModal');
+            };
+        }
+
+        // Load All Data
+        function loadAllData() {
+            loadClothing();
+            loadOutfits();
+            loadInspiration();
+            updateDashboard();
+        }
+
+        function loadClothing() {
+            const transaction = db.transaction('clothing', 'readonly');
+            const store = transaction.objectStore('clothing');
+            const request = store.getAll();
+            
+            request.onsuccess = () => {
+                state.clothingItems = request.result;
+            };
+        }
+
+        function loadOutfits() {
+            const transaction = db.transaction('outfits', 'readonly');
+            const store = transaction.objectStore('outfits');
+            const request = store.getAll();
+            
+            request.onsuccess = () => {
+                state.outfits = request.result;
+            };
+        }
+
+        function loadInspiration() {
+            const transaction = db.transaction('inspiration', 'readonly');
+            const store = transaction.objectStore('inspiration');
+            const request = store.getAll();
+            
+            request.onsuccess = () => {
+                state.inspiration = request.result;
+            };
+        }
+
+        // Render Functions
+        function renderDashboard() {
+            document.getElementById('totalItems').textContent = state.clothingItems.length;
+            document.getElementById('totalOutfits').textContent = state.outfits.length;
+            document.getElementById('totalInspiration').textContent = state.inspiration.length;
+
+            // Recent Clothing
+            const recent = state.clothingItems.slice(-3).reverse();
+            document.getElementById('recentClothing').innerHTML = recent.length ? 
+                `<div class="items-grid">${recent.map(item => `
+                    <div class="item-card">
+                        <img src="${item.image}" alt="${item.name}" class="item-image">
+                        <div class="item-info">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-details">
+                                ${item.category.charAt(0).toUpperCase() + item.category.slice(1)}<br>
+                                ${item.colour || 'Multi'}<br>
+                                ${item.season || 'All Year'}
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}</div>` : 
+                '<div class="empty-state"><p>No clothing items yet. Start building your wardrobe!</p></div>';
+
+            // Recent Outfits
+            const recentOutfits = state.outfits.slice(-3).reverse();
+            document.getElementById('recentOutfits').innerHTML = recentOutfits.length ?
+                `<div class="items-grid">${recentOutfits.map(outfit => `
+                    <div class="item-card">
+                        <div style="background-color: var(--cream); height: 220px; display: flex; align-items: center; justify-content: center; font-size: 48px;">👗</div>
+                        <div class="item-info">
+                            <div class="item-name">${outfit.name}</div>
+                            <div class="item-details">
+                                ${outfit.occasion || 'Any'} • ${outfit.season || 'All Year'}
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}</div>` :
+                '<div class="empty-state"><p>No outfits created yet. Build your first outfit in Outfit Studio!</p></div>';
+        }
+
+        function renderCloset() {
+            // Create category filters
+            const categories = ['tops', 'bottoms', 'dresses', 'outerwear', 'shoes', 'bags', 'accessories'];
+            const filterHTML = categories.map(cat => 
+                `<button class="filter-btn ${state.selectedCategories.includes(cat) ? 'active' : ''}" 
+                         onclick="toggleCategory('${cat}')">${cat.charAt(0).toUpperCase() + cat.slice(1)}</button>`
+            ).join('');
+            document.getElementById('categoryFilters').innerHTML = filterHTML;
+
+            // Filter and search clothing
+            let filtered = state.clothingItems;
+            
+            if (state.selectedCategories.length > 0) {
+                filtered = filtered.filter(item => state.selectedCategories.includes(item.category));
+            }
+            
+            if (state.searchQuery) {
+                filtered = filtered.filter(item => 
+                    item.name.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
+                    item.colour.toLowerCase().includes(state.searchQuery.toLowerCase())
+                );
+            }
+
+            // Render items
+            const itemsHTML = filtered.length ?
+                `<div class="items-grid">${filtered.map(item => `
+                    <div class="item-card">
+                        <img src="${item.image}" alt="${item.name}" class="item-image">
+                        <div class="item-info">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-details">
+                                <strong>${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</strong><br>
+                                ${item.colour || 'Multi-colour'}<br>
+                                ${item.season || 'All Year'} • ${item.style || 'Various'}
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn btn-small" onclick="editClothing(${item.id})">Edit</button>
+                                <button class="btn btn-small" onclick="deleteClothing(${item.id})">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}</div>` :
+                '<div class="empty-state"><div class="empty-state-icon">👗</div><h3>Your Closet is Empty</h3><p>Start by uploading your first clothing item.</p></div>';
+
+            document.getElementById('closetContainer').innerHTML = itemsHTML;
+        }
+
+        function toggleCategory(category) {
+            const index = state.selectedCategories.indexOf(category);
+            if (index > -1) {
+                state.selectedCategories.splice(index, 1);
+            } else {
+                state.selectedCategories.push(category);
+            }
+            renderCloset();
+        }
+
+        document.getElementById('searchClothing').addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            renderCloset();
+        });
+
+        function renderOutfitStudio() {
+            // Render outfit canvas
+            const slots = ['tops', 'bottoms', 'dresses', 'outerwear', 'shoes', 'bags', 'accessories'];
+            const canvasHTML = slots.map(slot => {
+                const item = state.currentOutfit[slot];
+                return `
+                    <div class="outfit-slot" onclick="selectSlot('${slot}')">
+                        ${item ? `
+                            <img src="${item.image}" alt="${item.name}">
+                            <button class="outfit-slot-remove" onclick="event.stopPropagation(); removeOutfitItem('${slot}')">×</button>
+                        ` : `
+                            <div class="outfit-slot-label">${slot}</div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('outfitCanvas').innerHTML = canvasHTML;
+
+            // Render clothing selector
+            const categories = ['tops', 'bottoms', 'dresses', 'outerwear', 'shoes', 'bags', 'accessories'];
+            const selectorHTML = categories.map(category => {
+                const items = state.clothingItems.filter(item => item.category === category);
+                return `
+                    <div class="selector-category">
+                        <div class="category-title">${category.charAt(0).toUpperCase() + category.slice(1)}</div>
+                        <div class="clothing-options">
+                            ${items.length ? items.map(item => `
+                                <div class="clothing-option ${state.currentOutfit[category] && state.currentOutfit[category].id === item.id ? 'selected' : ''}"
+                                     onclick="addToOutfit('${category}', ${item.id})">
+                                    <img src="${item.image}" alt="${item.name}">
+                                </div>
+                            `).join('') : '<p style="grid-column: 1/-1; color: var(--accent-taupe); font-size: 12px;">No items in this category</p>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('clothingSelector').innerHTML = selectorHTML;
+
+            // Render saved outfits
+            const outfitsHTML = state.outfits.length ?
+                `<div class="items-grid">${state.outfits.map(outfit => `
+                    <div class="item-card">
+                        <div style="background-color: var(--cream); height: 220px; display: flex; align-items: center; justify-content: center; font-size: 48px; border-bottom: 1px solid var(--light-taupe);">👗</div>
+                        <div class="item-info">
+                            <div class="item-name">${outfit.name}</div>
+                            <div class="item-details">
+                                ${outfit.occasion || 'Any'} • ${outfit.season || 'All Year'}<br>
+                                ${outfit.items.length} items
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn btn-small" onclick="loadOutfitFromGallery(${outfit.id})">Load</button>
+                                <button class="btn btn-small" onclick="deleteOutfit(${outfit.id})">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}</div>` :
+                '<div class="empty-state"><div class="empty-state-icon">✨</div><h3>No Saved Outfits Yet</h3><p>Create and save your first outfit above!</p></div>';
+
+            document.getElementById('outfitsGallery').innerHTML = outfitsHTML;
+        }
+
+        function addToOutfit(category, itemId) {
+            const item = state.clothingItems.find(i => i.id === itemId);
+            state.currentOutfit[category] = item;
+            renderOutfitStudio();
+        }
+
+        function removeOutfitItem(category) {
+            state.currentOutfit[category] = null;
+            renderOutfitStudio();
+        }
+
+        function selectSlot(slot) {
+            // This can be extended for more interactive selection
+        }
+
+        function generateRandomOutfit() {
+            const categories = ['tops', 'bottoms', 'dresses', 'outerwear', 'shoes', 'bags', 'accessories'];
+            categories.forEach(category => {
+                const items = state.clothingItems.filter(item => item.category === category);
+                if (items.length > 0) {
+                    state.currentOutfit[category] = items[Math.floor(Math.random() * items.length)];
+                }
+            });
+            renderOutfitStudio();
+        }
+
+        // Save Outfit
+        document.getElementById('saveOutfitForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const items = Object.values(state.currentOutfit).filter(item => item !== null);
+            if (items.length === 0) {
+                alert('Please add at least one item to your outfit');
+                return;
+            }
+
+            const outfit = {
+                name: document.getElementById('outfitName').value,
+                occasion: document.getElementById('outfitOccasion').value,
+                season: document.getElementById('outfitSeason').value,
+                notes: document.getElementById('outfitNotes').value,
+                items: items,
+                dateSaved: new Date().toISOString()
+            };
+
+            const transaction = db.transaction('outfits', 'readwrite');
+            const store = transaction.objectStore('outfits');
+            store.add(outfit);
+
+            transaction.oncomplete = () => {
+                document.getElementById('saveOutfitForm').reset();
+                closeModal('saveOutfitModal');
+                loadOutfits();
+                renderOutfitStudio();
+            };
+        });
+
+        function deleteOutfit(id) {
+            if (confirm('Delete this outfit?')) {
+                const transaction = db.transaction('outfits', 'readwrite');
+                const store = transaction.objectStore('outfits');
+                store.delete(id);
+                
+                transaction.oncomplete = () => {
+                    loadOutfits();
+                    renderOutfitStudio();
+                };
+            }
+        }
+
+        function loadOutfitFromGallery(id) {
+            const outfit = state.outfits.find(o => o.id === id);
+            state.currentOutfit = {
+                tops: outfit.items.find(i => i.category === 'tops') || null,
+                bottoms: outfit.items.find(i => i.category === 'bottoms') || null,
+                dresses: outfit.items.find(i => i.category === 'dresses') || null,
+                outerwear: outfit.items.find(i => i.category === 'outerwear') || null,
+                shoes: outfit.items.find(i => i.category === 'shoes') || null,
+                bags: outfit.items.find(i => i.category === 'bags') || null,
+                accessories: outfit.items.find(i => i.category === 'accessories') || null
+            };
+            renderOutfitStudio();
+        }
+
+        function downloadOutfit() {
+            const canvas = document.getElementById('outfitCanvas');
+            html2canvas(canvas, {
+                backgroundColor: '#F5F5F0'
+            }).then(result => {
+                const link = document.createElement('a');
+                link.href = result.toDataURL();
+                link.download = `outfit-${new Date().toISOString().slice(0,10)}.png`;
+                link.click();
+            }).catch(err => {
+                // Fallback if html2canvas not available
+                alert('Screenshot saved! Use your browser\'s screenshot tool to capture this outfit.');
+            });
+        }
+
+        // Add html2canvas for download functionality
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        document.head.appendChild(script);
+
+        // Calendar Functions
+        function renderCalendar() {
+            const year = state.currentMonth.getFullYear();
+            const month = state.currentMonth.getMonth();
+            
+            document.getElementById('calendarMonth').textContent = 
+                state.currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+            let datesHTML = '';
+
+            // Previous month dates
+            for (let i = firstDay - 1; i >= 0; i--) {
+                datesHTML += `<div class="date other-month">${daysInPrevMonth - i}</div>`;
+            }
+
+            // Current month dates
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                const hasOutfit = state.calendarOutfits[dateStr];
+                datesHTML += `
+                    <div class="date ${hasOutfit ? 'has-outfit' : ''}" onclick="selectCalendarDate('${dateStr}')">
+                        ${i}
+                    </div>
+                `;
+            }
+
+            // Next month dates
+            const totalCells = document.querySelectorAll('.dates').length * 7;
+            const remainingCells = 42 - (firstDay + daysInMonth);
+            for (let i = 1; i <= remainingCells; i++) {
+                datesHTML += `<div class="date other-month">${i}</div>`;
+            }
+
+            document.getElementById('calendarDates').innerHTML = datesHTML;
+        }
+
+        function previousMonth() {
+            state.currentMonth.setMonth(state.currentMonth.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            state.currentMonth.setMonth(state.currentMonth.getMonth() + 1);
+            renderCalendar();
+        }
+
+        function selectCalendarDate(dateStr) {
+            // Can assign outfits to dates
+            const outfit = state.outfits[state.outfits.length - 1];
+            if (outfit) {
+                state.calendarOutfits[dateStr] = outfit.id;
+                renderCalendar();
+            } else {
+                alert('Please create an outfit first');
+            }
+        }
+
+        // Inspiration
+        document.getElementById('addInspirationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const file = document.getElementById('inspirationImage').files[0];
+            const reader = new FileReader();
+            
+            reader.onload = (event) => {
+                const inspiration = {
+                    title: document.getElementById('inspirationTitle').value,
+                    moodboard: document.getElementById('inspirationMoodboard').value,
+                    image: event.target.result,
+                    dateSaved: new Date().toISOString()
+                };
+
+                const transaction = db.transaction('inspiration', 'readwrite');
+                const store = transaction.objectStore('inspiration');
+                store.add(inspiration);
+
+                transaction.oncomplete = () => {
+                    document.getElementById('addInspirationForm').reset();
+                    document.getElementById('inspirationPreview').innerHTML = '';
+                    closeModal('addInspirationModal');
+                    loadInspiration();
+                    renderInspiration();
+                };
+            };
+            
+            reader.readAsDataURL(file);
+        });
+
+        function renderInspiration() {
+            const inspirationHTML = state.inspiration.length ?
+                `<div class="items-grid">${state.inspiration.map(item => `
+                    <div class="item-card">
+                        <img src="${item.image}" alt="${item.title}" class="item-image">
+                        <div class="item-info">
+                            <div class="item-name">${item.title || 'Untitled'}</div>
+                            <div class="item-details">
+                                ${item.moodboard}<br>
+                                <small>${new Date(item.dateSaved).toLocaleDateString()}</small>
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn btn-small" onclick="deleteInspiration(${item.id})">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}</div>` :
+                '<div class="empty-state"><div class="empty-state-icon">✨</div><h3>No Inspiration Saved Yet</h3><p>Start collecting style inspiration that speaks to you.</p></div>';
+
+            document.getElementById('inspirationGallery').innerHTML = inspirationHTML;
+        }
+
+        function deleteInspiration(id) {
+            if (confirm('Delete this inspiration?')) {
+                const transaction = db.transaction('inspiration', 'readwrite');
+                const store = transaction.objectStore('inspiration');
+                store.delete(id);
+                
+                transaction.oncomplete = () => {
+                    loadInspiration();
+                    renderInspiration();
+                };
+            }
+        }
+
+        // Statistics
+        function renderStatistics() {
+            document.getElementById('statsTotal').textContent = state.clothingItems.length;
+            document.getElementById('statsTotalOutfits').textContent = state.outfits.length;
+
+            // Most common category
+            const categories = {};
+            state.clothingItems.forEach(item => {
+                categories[item.category] = (categories[item.category] || 0) + 1;
+            });
+            const mostCommon = Object.keys(categories).reduce((a, b) => 
+                categories[a] > categories[b] ? a : b, '');
+            document.getElementById('statsMostCategory').textContent = 
+                mostCommon ? mostCommon.charAt(0).toUpperCase() + mostCommon.slice(1) : '-';
+
+            // Diversity
+            const diversity = Object.keys(categories).length;
+            document.getElementById('statsDiversity').textContent = `${diversity} types`;
+
+            // Category breakdown
+            const categoryStats = Object.entries(categories)
+                .sort((a, b) => b[1] - a[1])
+                .map(([cat, count]) => `
+                    <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--light-taupe);">
+                        <div style="font-size: 13px; margin-bottom: 5px;">${cat.charAt(0).toUpperCase() + cat.slice(1)}</div>
+                        <div style="font-size: 20px; color: var(--accent-taupe);">${count} items</div>
+                    </div>
+                `).join('');
+            document.getElementById('categoryStats').innerHTML = categoryStats || '<p>No items yet</p>';
+
+            // Season breakdown
+            const seasons = {};
+            state.clothingItems.forEach(item => {
+                const season = item.season || 'All Year';
+                seasons[season] = (seasons[season] || 0) + 1;
+            });
+            const seasonStats = Object.entries(seasons)
+                .map(([season, count]) => `
+                    <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--light-taupe);">
+                        <div style="font-size: 13px; margin-bottom: 5px;">${season}</div>
+                        <div style="font-size: 20px; color: var(--accent-taupe);">${count} items</div>
+                    </div>
+                `).join('');
+            document.getElementById('seasonStats').innerHTML = seasonStats || '<p>No items yet</p>';
+
+            // Style breakdown
+            const styles = {};
+            state.clothingItems.forEach(item => {
+                const style = item.style || 'Various';
+                styles[style] = (styles[style] || 0) + 1;
+            });
+            const styleStats = Object.entries(styles)
+                .sort((a, b) => b[1] - a[1])
+                .map(([style, count]) => `
+                    <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--light-taupe);">
+                        <div style="font-size: 13px; margin-bottom: 5px;">${style}</div>
+                        <div style="font-size: 20px; color: var(--accent-taupe);">${count} items</div>
+                    </div>
+                `).join('');
+            document.getElementById('styleStats').innerHTML = styleStats || '<p>No items yet</p>';
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            document.getElementById('totalItems').textContent = state.clothingItems.length;
+            document.getElementById('totalOutfits').textContent = state.outfits.length;
+            document.getElementById('totalInspiration').textContent = state.inspiration.length;
+        }
+
+        // Initial load
+        window.addEventListener('load', () => {
+            renderDashboard();
+        });
+
+        // Close modals on background click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
